@@ -92,15 +92,46 @@ The following inventory is transcribed from the supplied BOM. Reference designat
 - [LM1085 regulator](http://www.ti.com/lit/ds/symlink/lm1084.pdf)
 - SN754410NE: BOM note identifies the PDIP-16 Texas Instruments part.
 
-## Repository contents
+## Repository structure
+
+The repository is organized to hold the **editable design sources**, firmware and test evidence as the project develops. The folders below are being prepared for those files; a folder being present does not mean its contents have been completed or tested.
 
 ```text
 Mooshakraj_Micromouse/
+├── hardware/
+│   ├── kicad/                 # Native KiCad schematic, PCB and project files
+│   └── fabrication/           # Gerbers, drill files, BOM and pick-and-place exports
+├── firmware/                  # Teensy 4.0 firmware source and build configuration
+├── mechanical/                # Mechanical CAD, STEP/STL exports and drawings
+├── docs/
+│   ├── images/                # PCB renders, schematic and build photographs
+│   └── testing/               # Test plan, test logs and measured results
+├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-The editable KiCad project files and firmware source are not included in the repository at this stage.
+### What belongs in each folder?
+
+| Folder | Files to upload |
+|---|---|
+| `hardware/kicad/` | Native `.kicad_pro`, `.kicad_sch`, and `.kicad_pcb` files. Include project-specific symbol/footprint libraries or library tables if the design depends on them. |
+| `hardware/fabrication/` | Gerber files, Excellon drill files, fabrication notes, BOM exports and pick-and-place/coordinate files when generated. |
+| `firmware/` | Teensy 4.0 source code, headers, libraries/dependency information, and the relevant Arduino IDE or PlatformIO project configuration. Add build and upload instructions here. |
+| `mechanical/` | Native mechanical CAD files, dimensioned drawings, and neutral exports such as STEP or STL if you have them. |
+| `docs/images/` | Schematic screenshots, PCB top/3D renders, assembly photographs and wiring pictures. |
+| `docs/testing/` | Test plan, test setup, test logs, measured values, bugs found and fixes. Include date and hardware/firmware revision with each test report. |
+
+**Important:** Keep the native KiCad source files in the repository. Gerber plots and screenshots are useful for review and fabrication, but they are not substitutes for the editable schematic and PCB design.
+
+### Project file status
+
+- [ ] Upload native KiCad project, schematic and PCB files
+- [ ] Upload custom symbols/footprints or library dependencies, if any
+- [ ] Add firmware source and Teensy 4.0 build/upload instructions
+- [ ] Add fabrication exports after design checks
+- [ ] Add mechanical CAD files, if applicable
+- [ ] Document bench tests and actual maze-run results
 
 ## Build and verification notes
 
