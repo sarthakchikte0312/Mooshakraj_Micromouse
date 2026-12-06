@@ -38,9 +38,6 @@ The optical sensing hardware is intended for detecting nearby maze walls. Sensor
 
 ### 3D PCB views
 
-**Angled 3D perspective**
-
-![Mooshakraj PCB — angled 3D render](docs/d6ba2132-319e-48e2-9b1f-a0b30e756343.jpg)
 
 **3D render from another angle**
 
