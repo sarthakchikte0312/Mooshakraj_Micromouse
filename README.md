@@ -4,7 +4,6 @@ A custom **Teensy 4.0-based Micromouse electronics platform** designed for maze-
 
 > **Project focus:** electronics and PCB design for a compact autonomous maze-solving robot.
 
-![Mooshakraj PCB — 3D overview](images/pcb-3d.webp)
 
 ## Hardware at a glance
 
@@ -29,7 +28,6 @@ The sensor section contains four **SFH4545 infrared emitters** and four **NPN ph
 
 This arrangement provides the optical sensing hardware intended for detecting nearby maze walls. Sensor readout, calibration and wall-detection logic depend on the firmware and are not documented in this repository yet.
 
-![Infrared emitter and receiver circuitry in the schematic](images/schematic.webp)
 
 ### 2. Main controller
 
@@ -51,17 +49,7 @@ The power section includes a battery connector (BT1), an **LM1085-5.0** regulato
 
 The board layout places the controller and motor-control interfaces centrally, with the optical sensing components and user indicators arranged around the board. The layout also includes mechanical mounting features for integration into the robot.
 
-### 3D PCB render
-
-![Mooshakraj PCB — 3D perspective render](images/pcb-3d.webp)
-
-### Component placement view
-
-![Mooshakraj PCB — component placement render](images/pcb-top.webp)
-
-### PCB layout view
-
-![Mooshakraj PCB — KiCad PCB layout](images/pcb-layout.webp)
+The schematic, top-side 3D render, angled 3D render and PCB-layout screenshots were used as design references while preparing this documentation. The image files themselves are not yet committed to this repository.
 
 ## Bill of materials
 
@@ -108,15 +96,11 @@ The following inventory is transcribed from the supplied BOM. Reference designat
 
 ```text
 Mooshakraj_Micromouse/
-├── README.md
-└── images/
-    ├── pcb-top.webp
-    ├── schematic.webp
-    ├── pcb-3d.webp
-    └── pcb-layout.webp
+├── LICENSE
+└── README.md
 ```
 
-The images document the schematic, component placement, 3D board render and PCB layout. The editable CAD project and firmware source are not included in the repository at this stage.
+The editable KiCad project files and firmware source are not included in the repository at this stage.
 
 ## Build and verification notes
 
