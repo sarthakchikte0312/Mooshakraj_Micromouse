@@ -1,159 +1,151 @@
-# Mooshakraj 🐭 — Micromouse PCB
+# Mooshakraj 🐭 — Micromouse Robot
 
-A custom **Teensy 4.0-based Micromouse electronics platform** designed for maze-navigation robotics. The Mooshakraj PCB brings the controller, infrared sensing circuitry, dual-motor driver, encoder interfaces, power regulation and user indicators onto a single custom board.
+A custom **Teensy 4.0-based Micromouse electronics and mechanical design** for an autonomous maze-navigation robot. This repository brings together the KiCad PCB design, schematic, mechanical CAD parts, project images, and the bill of materials.
 
-> **Project focus:** electronics and PCB design for a compact autonomous maze-solving robot.
+> **Project focus:** designing the robot hardware from circuit and PCB layout through mechanical parts, firmware integration, and physical testing.
 
+![Mooshakraj PCB — 3D perspective render](docs/d6ba2132-319e-48e2-9b1f-a0b30e756343.jpg)
 
-## Hardware at a glance
+## Project highlights
 
-| Subsystem | Design |
+- Custom PCB built around a **Teensy 4.0** controller.
+- **SN754410NE** dual H-bridge motor-driver section for two DC motors.
+- Four infrared emitter / phototransistor sensing channels.
+- MOSFET-switched IR emitter circuitry.
+- Two encoder connection headers.
+- Battery input and **LM1085-5.0** regulator section.
+- User interface with indicator LEDs, buzzer, push button, and slide switch.
+- Custom mechanical parts, including wheel and skate designs.
+
+## Hardware architecture
+
+| Subsystem | Components in the current design |
 |---|---|
-| Main controller | Teensy 4.0 |
-| Motor driver | SN754410NE dual H-bridge driver |
-| Drive | Two DC motor connections |
-| IR sensing | Four SFH4545 IR emitters and four NPN phototransistor receivers |
+| Main controller | Teensy 4.0 (U1) |
+| Motor driver | SN754410NE (U2) |
+| Drive connections | Two DC motor connections (M1, M2) |
+| IR emitters | Four SFH4545 devices (D0–D3 in the supplied BOM) |
+| IR receivers | Four NPN phototransistors (Q0–Q3) |
 | Emitter switching | Four N-channel MOSFETs (T0–T3) |
-| Encoder interface | Two 6-pin encoder headers (U4 and U5; BOM value: Encoder_3081) |
-| Power | Battery connector and LM1085-5.0 regulator |
-| User interface | Three indicator LEDs, buzzer, push button and slide switch |
-| External connection | 2-pin I²C connector |
-| Mechanical features | M3 mounting holes and board mounting features |
+| Encoder interface | Two 6-pin headers (U4, U5; BOM value Encoder_3081) |
+| Power | Battery connector (BT1), LM1085-5.0 regulator (U3), capacitors |
+| User interface | LEDs, buzzer, push button, slide switch |
+| External interface | 2-pin I²C connector |
 
-## Design overview
+The optical sensing hardware is intended for detecting nearby maze walls. Sensor calibration, motor-control logic, encoder processing, and maze-solving behaviour depend on the firmware and are not claimed as validated here.
 
-### 1. Infrared sensing
+## PCB and schematic gallery
 
-The sensor section contains four **SFH4545 infrared emitters** and four **NPN phototransistor receivers**. The schematic groups these as emitter/receiver pairs. Four N-channel MOSFETs (T0–T3) are included in the emitter circuitry.
+### 3D PCB views
 
-This arrangement provides the optical sensing hardware intended for detecting nearby maze walls. Sensor readout, calibration and wall-detection logic depend on the firmware and are not documented in this repository yet.
+**Angled 3D perspective**
 
+![Mooshakraj PCB — angled 3D render](docs/d6ba2132-319e-48e2-9b1f-a0b30e756343.jpg)
 
-### 2. Main controller
+**3D render from another angle**
 
-A **Teensy 4.0** is the central controller footprint (U1). It is connected to the sensing, motor-control and peripheral sections through the PCB headers and signal routing.
+![Mooshakraj PCB — alternate 3D render](docs/a432fef4-cf50-4a9a-b203-ebea4a8091a6.jpg)
 
-### 3. Motor control
+**Top-side component view**
 
-The **SN754410NE** (U2) is the dual H-bridge motor-driver IC. The PCB provides connections for two DC motors (M1 and M2), allowing the controller hardware to drive the left and right sides of the Micromouse.
+![Mooshakraj PCB — top-side component view](docs/58b14c70-de57-4887-bbb8-1b3a1dca7495.jpg)
 
-### 4. Encoder interfaces
+### PCB layout
 
-Two 6-pin headers (U4 and U5) are provided for the encoder connections. The BOM identifies these as **Encoder_3081**.
+![Mooshakraj PCB — KiCad layout](docs/b9b715b1-1038-4de5-b4bb-14e5b1fe21d6.jpg)
 
-### 5. Power and user interface
+### Circuit schematic
 
-The power section includes a battery connector (BT1), an **LM1085-5.0** regulator (U3), and supporting capacitors. The board also includes a buzzer, a push button, a slide switch and three indicator LEDs for user interaction and status indication.
+![Mooshakraj Micromouse — circuit schematic](docs/721b38b9-4ef5-4861-b7e4-82f826537e26.jpg)
 
-## PCB design
+## Mechanical CAD previews
 
-The board layout places the controller and motor-control interfaces centrally, with the optical sensing components and user indicators arranged around the board. The layout also includes mechanical mounting features for integration into the robot.
+The repository also contains mechanical part files and mesh exports for the wheel and skate designs.
 
-The schematic, top-side 3D render, angled 3D render and PCB-layout screenshots were used as design references while preparing this documentation. The image files themselves are not yet committed to this repository.
+### Rubber-band wheel
 
-## Bill of materials
+![Rubber-band wheel CAD render](docs/27%20Rubber%20Band%20Wheel.png)
 
-The following inventory is transcribed from the supplied BOM. Reference designators, quantities, values and footprints are retained.
+### Mouse skates
 
-| Reference | Qty. | Value / Part | Footprint |
-|---|---:|---|---|
-| BT1 | 1 | Battery_Cell | `Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical` |
-| BZ1 | 1 | Buzzer | `misc:9x5.5mm Buzzer` |
-| C1, C3 | 2 | 100 µF | `Capacitor_THT:CP_Radial_D5.0mm_P2.50mm` |
-| C2 | 1 | 0.1 µF | `Capacitor_SMD:C_1206_3216Metric_Pad1.42x1.75mm_HandSolder` |
-| C4 | 1 | 1 µF | `Capacitor_SMD:C_1210_3225Metric_Pad1.42x2.65mm_HandSolder` |
-| C9 | 1 | 10 µF | `Capacitor_SMD:C_1206_3216Metric_Pad1.42x1.75mm_HandSolder` |
-| C10 | 1 | 10 µF (tantalum) | `Capacitor_SMD:C_1206_3216Metric_Pad1.42x1.75mm_HandSolder` |
-| D0–D3 | 4 | SFH4545 | `LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z2.0mm` |
-| D4–D6 | 3 | LED | `LED_THT:LED_D5.0mm` |
-| J4 | 1 | I2C_Conn | `Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical` |
-| M1, M2 | 2 | Motor_DC | `misc:Motor_mouse` |
-| MH1, MH2, SK1, SK2 | 4 | M3 | `MountingHole:MountingHole_3.2mm_M3` |
-| Q0–Q3 | 4 | Q_Photo_NPN | `LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z2.0mm` |
-| R1–R4 | 4 | 1.8 kΩ | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal` |
-| R5–R8 | 4 | 35 Ω | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal` |
-| R9–R12 | 4 | 1 kΩ | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal` |
-| R13–R16 | 4 | 47 kΩ | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal` |
-| R17 | 1 | R_PULL_UP | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal` |
-| R18–R21 | 4 | R (value unspecified in BOM) | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal` |
-| S1 | 1 | EG1218 | `misc:SWITCH_SLIDE_500SSP1S2M2QEA` |
-| S2 | 1 | GPTS203211B | `Button_Switch_THT:SW_PUSH_6mm` |
-| T0–T3 | 4 | Q_NMOS_DGS | `misc:TN0104(TO-92)v2` |
-| U1 | 1 | Teensy 4.0 | `teensy:Teensy40(nopads)` |
-| U2 | 1 | SN754410NE (Half-Bridge) | `SN754410NE.kicad_mod:DIP254P762X508-16` |
-| U3 | 1 | LM1085-5.0 | `Package_TO_SOT_SMD:TO-263-3_TabPin2` |
-| U4, U5 | 2 | Encoder_3081 | `Connector_PinSocket_2.00mm:PinSocket_1x06_P2.00mm_Vertical` |
+![Mouse skates CAD render](docs/Mouse%20Skates.png)
 
-### Datasheets listed in the supplied BOM
+### Flat skates
 
-- [SFH4545](http://www.osram-os.com/Graphics/XPic0/00203825_0.pdf)
-- [EG1218 slide switch](http://spec_sheets.e-switch.com/specs/P040040.pdf)
-- [GPTS203211B push button](http://switches-connectors-custom.cwind.com/Asset/GPTS203211BR2.pdf)
-- [LM1085 regulator](http://www.ti.com/lit/ds/symlink/lm1084.pdf)
-- SN754410NE: BOM note identifies the PDIP-16 Texas Instruments part.
+![Flat skates CAD render](docs/flat%20skates%20(1).png)
 
 ## Repository structure
-
-The repository is organized to hold the **editable design sources**, firmware and test evidence as the project develops. The folders below are being prepared for those files; a folder being present does not mean its contents have been completed or tested.
 
 ```text
 Mooshakraj_Micromouse/
 ├── hardware/
-│   ├── kicad/                 # Native KiCad schematic, PCB and project files
-│   └── fabrication/           # Gerbers, drill files, BOM and pick-and-place exports
-├── firmware/                  # Teensy 4.0 firmware source and build configuration
-├── mechanical/                # Mechanical CAD, STEP/STL exports and drawings
-├── docs/
-│   ├── images/                # PCB renders, schematic and build photographs
-│   └── testing/               # Test plan, test logs and measured results
+│   ├── kicad/                 # KiCad project, schematic, PCB and plot archive
+│   ├── bom/                   # BOM workbook (Excel)
+│   └── fabrication/           # Fabrication exports (Gerber / drill files)
+├── firmware/                  # Teensy 4.0 firmware (to be added)
+├── mechanical/                # SolidWorks parts, STL exports and analysis files
+├── docs/                      # PCB, schematic and mechanical design images
+│   └── testing/               # Test reports and validation evidence (to be added)
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-### Uploading files through GitHub
+## Design files
 
-You can upload files directly in the GitHub website:
+### KiCad electronics
 
-1. Open this repository and navigate to the destination folder (for example, `hardware/kicad/`).
-2. Select **Add file → Upload files**.
-3. Drag your files into the upload area, or choose them from your computer.
-4. Add a commit message such as `Add initial KiCad schematic and PCB sources`.
-5. Commit to `main` (or create a branch first if you want to review the changes before merging).
+The main KiCad project files are in `hardware/kicad/`:
 
-For a new folder, create it by uploading a file inside it. Git does not track empty folders, which is why the prepared folders contain a `.gitkeep` placeholder. You can leave that placeholder or remove it when real files are uploaded.
+- `mouse_v2.kicad_pro` — KiCad project settings.
+- `mouse_v2.kicad_sch` — editable circuit schematic.
+- `mouse_v2.kicad_pcb` — editable PCB layout.
+- `fp-lib-table` and `sym-lib-table` — project library table definitions.
+- `plots.rar` — uploaded plot archive; inspect its contents before using it for fabrication.
 
-**Suggested first upload:** put the complete native KiCad project in `hardware/kicad/` together, including the project file, schematic, board, and any project-specific libraries. Then upload firmware source into `firmware/`. Keep generated Gerbers and drill files in `hardware/fabrication/`, not mixed with the editable design sources.
+Open `mouse_v2.kicad_pro` in KiCad to work with the project. Keep the schematic, PCB, project file, and any project-specific libraries together.
 
-GitHub's browser uploader has file-size limits. For large design archives or many large files, use GitHub Desktop or Git from your computer instead of trying to upload everything through the browser at once.
+**Library portability note:** the current library tables refer to project-relative `resources/Footprints/` and `resources/Symbols/` paths, but those resource folders are not present in the uploaded repository snapshot. The symbol table also contains absolute paths from other computers. KiCad may therefore report missing symbol or footprint libraries on a different machine. Add the required custom libraries under the project and update the library tables to use project-relative paths before expecting a portable, warning-free open.
 
-### What belongs in each folder?
+### Mechanical CAD
 
-| Folder | Files to upload |
+The `mechanical/` folder currently contains these editable SolidWorks parts and mesh exports:
+
+| Part / design | Files present |
 |---|---|
-| `hardware/kicad/` | Native `.kicad_pro`, `.kicad_sch`, and `.kicad_pcb` files. Include project-specific symbol/footprint libraries or library tables if the design depends on them. |
-| `hardware/fabrication/` | Gerber files, Excellon drill files, fabrication notes, BOM exports and pick-and-place/coordinate files when generated. |
-| `firmware/` | Teensy 4.0 source code, headers, libraries/dependency information, and the relevant Arduino IDE or PlatformIO project configuration. Add build and upload instructions here. |
-| `mechanical/` | Native mechanical CAD files, dimensioned drawings, and neutral exports such as STEP or STL if you have them. |
-| `docs/images/` | Schematic screenshots, PCB top/3D renders, assembly photographs and wiring pictures. |
-| `docs/testing/` | Test plan, test setup, test logs, measured values, bugs found and fixes. Include date and hardware/firmware revision with each test report. |
+| Rubber-band wheel | `27 Rubber Band Wheel.SLDPRT`, `27 Rubber Band Wheel.STL` |
+| Motor offset | `Motor Offset.SLDPRT` |
+| Mouse skates | `Mouse Skates.SLDPRT`, `Mouse Skates.STL` |
+| Flat skates | `flat skates.SLDPRT`, `flat skates.STL` |
 
-**Important:** Keep the native KiCad source files in the repository. Gerber plots and screenshots are useful for review and fabrication, but they are not substitutes for the editable schematic and PCB design.
+Additional analysis/output files are also present in the mechanical folder.
 
-### Project file status
+### Bill of materials
 
-- [ ] Upload native KiCad project, schematic and PCB files
-- [ ] Upload custom symbols/footprints or library dependencies, if any
-- [ ] Add firmware source and Teensy 4.0 build/upload instructions
-- [ ] Add fabrication exports after design checks
-- [ ] Add mechanical CAD files, if applicable
-- [ ] Document bench tests and actual maze-run results
+The BOM is maintained separately from this README as an Excel workbook:
+
+**[Open the Mooshakraj BOM workbook](hardware/bom/Mooshakraj_BOM.xlsx)**
+
+The workbook preserves the reference designators, quantities, values, DNP / exclusion fields, footprints, and datasheet notes from the supplied BOM.
+
+## Development status
+
+- [x] KiCad project, schematic, and PCB source uploaded.
+- [x] Mechanical CAD part files and STL exports uploaded.
+- [x] PCB, schematic, and mechanical preview images uploaded.
+- [x] BOM separated into an Excel workbook.
+- [ ] Add missing custom KiCad symbol and footprint library resources.
+- [ ] Add PCB fabrication outputs and fabrication notes.
+- [ ] Add Teensy 4.0 firmware source and build/upload instructions.
+- [ ] Add assembly photographs and wiring documentation.
+- [ ] Record bench tests, sensor calibration, encoder checks, and motor tests.
+- [ ] Document maze-navigation trials and measured results.
 
 ## Build and verification notes
 
-Before assembling or powering the board, verify the battery voltage and polarity, regulator input/output requirements, component orientations, motor-driver pinout and the selected component footprints against their datasheets and the actual PCB.
+Before powering or fabricating the board, verify battery voltage and polarity, regulator requirements, component orientation, motor-driver pinout, footprints, clearances, and the schematic-to-PCB connections. Run KiCad electrical-rule and design-rule checks and resolve any issues before ordering a PCB.
 
-The repository currently documents the hardware design. Firmware, sensor calibration, encoder handling, motor-control tuning, maze-solving logic, assembly photographs and physical test results can be added as those stages are completed. No maze-solving performance or hardware test result is claimed here.
+The repository documents the current design files; it does **not** yet claim a completed hardware bring-up or a successful maze run. Add actual measured results, test setup, firmware revision, and known issues to `docs/testing/` as validation progresses.
 
 ## Author
 
@@ -162,4 +154,4 @@ The repository currently documents the hardware design. Firmware, sensor calibra
 
 ---
 
-*Mooshakraj — custom electronics for a Micromouse robot.*
+*Mooshakraj — custom electronics and mechanical design for a Micromouse robot.*
