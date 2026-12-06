@@ -71,9 +71,8 @@ Sensor calibration, control algorithms, encoder processing, and maze-solving beh
 ### 3D PCB views
 
 <div align="center">
-  <p><strong>Perspective view</strong></p>
-  <img src="docs/d6ba2132-319e-48e2-9b1f-a0b30e756343.jpg" alt="Mooshakraj PCB perspective 3D render" width="88%">
-  <p><strong>Alternate 3D angle</strong></p>
+
+  <p><strong> 3D angle</strong></p>
   <img src="docs/a432fef4-cf50-4a9a-b203-ebea4a8091a6.jpg" alt="Mooshakraj PCB alternate 3D render" width="88%">
   <p><strong>Top-side component view</strong></p>
   <img src="docs/58b14c70-de57-4887-bbb8-1b3a1dca7495.jpg" alt="Mooshakraj PCB top side 3D render" width="78%">
