@@ -111,6 +111,22 @@ Mooshakraj_Micromouse/
 └── README.md
 ```
 
+### Uploading files through GitHub
+
+You can upload files directly in the GitHub website:
+
+1. Open this repository and navigate to the destination folder (for example, `hardware/kicad/`).
+2. Select **Add file → Upload files**.
+3. Drag your files into the upload area, or choose them from your computer.
+4. Add a commit message such as `Add initial KiCad schematic and PCB sources`.
+5. Commit to `main` (or create a branch first if you want to review the changes before merging).
+
+For a new folder, create it by uploading a file inside it. Git does not track empty folders, which is why the prepared folders contain a `.gitkeep` placeholder. You can leave that placeholder or remove it when real files are uploaded.
+
+**Suggested first upload:** put the complete native KiCad project in `hardware/kicad/` together, including the project file, schematic, board, and any project-specific libraries. Then upload firmware source into `firmware/`. Keep generated Gerbers and drill files in `hardware/fabrication/`, not mixed with the editable design sources.
+
+GitHub's browser uploader has file-size limits. For large design archives or many large files, use GitHub Desktop or Git from your computer instead of trying to upload everything through the browser at once.
+
 ### What belongs in each folder?
 
 | Folder | Files to upload |
